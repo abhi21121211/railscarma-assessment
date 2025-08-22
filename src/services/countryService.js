@@ -1,12 +1,7 @@
 const API_BASE_URL = 'https://restcountries.com/v3.1';
 
-/**
- * Fetch all countries from REST Countries API
- * @returns {Promise<Array>} - Array of country objects
- */
 export const fetchAllCountries = async () => {
   try {
-    // Keep to 10 fields to avoid API 400 errors
     const fields = [
       'name',
       'cca3',
@@ -33,22 +28,14 @@ export const fetchAllCountries = async () => {
     
     const data = await response.json();
     
-    // Sort countries alphabetically by common name
     return data.sort((a, b) => 
       a.name.common.localeCompare(b.name.common)
     );
   } catch (error) {
-    console.error('Error fetching countries:', error);
     throw new Error('Failed to fetch countries. Please check your internet connection.');
   }
 };
 
-/**
- * Filter countries based on search term
- * @param {Array} countries - Array of country objects
- * @param {string} searchTerm - Search term to filter by
- * @returns {Array} - Filtered array of countries
- */
 export const filterCountries = (countries, searchTerm) => {
   if (!searchTerm) return countries;
   
